@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<title>Vusani | Artist</title>
+<style>
+:root {
+  --bg: #0a0a0f;
+  --pop: #3b0764;
+  --pop-mid: #6d28d9;
+  --pop-light: rgba(109,40,217,0.12);
+  --muted: #666;
+  --border: #1e1e2a;
+  --card: #111118;
+  --text: #f0f0f0;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; font-family:"Segoe UI",sans-serif; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* background: dark with purple fog */
+body::before {
+  content:"";
+  position:fixed;
+  width:600px; height:600px;
+  border-radius:50%;
+  background: radial-gradient(circle, rgba(59,7,100,0.35) 0%, transparent 70%);
+  top:-200px; left:-150px;
+  z-index:0; pointer-events:none;
+}
+body::after {
+  content:"";
+  position:fixed;
+  width:400px; height:400px;
+  border-radius:50%;
+  background: radial-gradient(circle, rgba(109,40,217,0.15) 0%, transparent 70%);
+  bottom:-100px; right:-80px;
+  z-index:0; pointer-events:none;
+}
+
+/* subtle noise texture via repeating pattern */
+.noise {
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image: radial-gradient(rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+header, section, footer { position:relative; z-index:1; }
+
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:22px 10%;
+  border-bottom:1px solid var(--border);
+  position:sticky; top:0;
+  background:rgba(10,10,15,0.88);
+  backdrop-filter:blur(12px);
+  z-index:10;
+}
+
+.logo {
+  font-size:1rem; font-weight:700;
+  letter-spacing:3px; text-transform:uppercase;
+  color:var(--text);
+}
+.logo span { color: var(--pop-mid); }
+
+nav a {
+  margin-left:24px; text-decoration:none;
+  color:var(--muted); font-size:0.78rem;
+  letter-spacing:1.5px; text-transform:uppercase;
+  transition:color 0.3s;
+}
+nav a:hover { color:var(--pop-mid); }
+
+/* HERO */
+.hero {
+  padding:120px 10% 100px;
+  display:flex; align-items:center; gap:60px;
+}
+
+.hero-photo {
+  width:170px; height:170px;
+  border-radius:50%; object-fit:cover;
+  border:2px solid var(--pop-mid);
+  flex-shrink:0;
+  box-shadow: 0 0 40px rgba(109,40,217,0.25);
+}
+
+.hero-text h2 {
+  font-size:3.2rem; font-weight:700;
+  letter-spacing:-2px; line-height:1.05;
+  margin-bottom:14px; color:#fff;
+}
+.hero-text h2 span { color:var(--pop-mid); }
+.hero-text p { color:var(--muted); font-size:0.92rem; letter-spacing:1px; margin-bottom:28px; }
+
+.btn {
+  padding:12px 28px;
+  background:transparent;
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:6px;
+  text-decoration:none;
+  font-size:0.85rem; font-weight:600;
+  display:inline-block; transition:0.3s;
+}
+.btn:hover { background:var(--pop); border-color:var(--pop); transform:translateY(-2px); }
+
+/* SECTIONS */
+.section { padding:80px 10%; }
+.section-label {
+  font-size:0.68rem; letter-spacing:4px;
+  text-transform:uppercase; color:var(--pop-mid);
+  margin-bottom:8px;
+}
+.section h2 {
+  font-size:1.8rem; font-weight:700;
+  letter-spacing:-0.5px; margin-bottom:36px; color:#fff;
+}
+
+/* ABOUT */
+.about-box {
+  max-width:560px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:28px 32px;
+  color:#aaa; line-height:1.9; font-size:0.95rem;
+}
+
+/* ── CREATIVE PROJECTS ── */
+.projects-list { display:flex; flex-direction:column; gap:0; }
+
+.project-item {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:24px 0;
+  border-bottom:1px solid var(--border);
+  cursor:default;
+  transition:0.3s;
+  gap:20px;
+}
+
+.project-item:first-child { border-top:1px solid var(--border); }
+
+.project-item:hover { padding-left:12px; }
+.project-item:hover .project-num { color: var(--pop-mid); }
+.project-item:hover .project-name { color: var(--pop-mid); }
+.project-item:hover .project-arrow { opacity:1; transform:translateX(0); }
+
+.project-left {
+  display:flex; align-items:center; gap:24px; flex:1;
+}
+
+.project-num {
+  font-size:0.72rem; color:#333;
+  letter-spacing:2px; font-weight:600;
+  min-width:28px; transition:0.3s;
+}
+
+.project-name {
+  font-size:1.5rem; font-weight:700;
+  letter-spacing:-0.5px; color:#ddd;
+  transition:0.3s;
+}
+
+.project-right {
+  display:flex; align-items:center; gap:20px;
+}
+
+.project-tag {
+  font-size:0.68rem; letter-spacing:2px;
+  text-transform:uppercase; color:var(--pop-mid);
+  background:var(--pop-light);
+  padding:5px 14px; border-radius:20px;
+}
+
+.project-desc {
+  font-size:0.82rem; color:var(--muted);
+  max-width:220px; text-align:right;
+  line-height:1.5;
+}
+
+.project-arrow {
+  font-size:1.1rem; color:var(--pop-mid);
+  opacity:0; transform:translateX(-8px);
+  transition:0.3s;
+}
+
+/* SKILLS */
+.skills-grid { display:flex; flex-wrap:wrap; gap:10px; }
+.skill {
+  padding:9px 18px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  font-size:0.82rem; color:#777;
+  background:var(--card); transition:0.3s;
+}
+.skill:hover { border-color:var(--pop-mid); color:var(--pop-mid); background:var(--pop-light); }
+
+/* CONTACT */
+.contact-box {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:48px 40px;
+  max-width:520px;
+  display:flex; flex-direction:column; gap:14px;
+}
+.contact-box p { font-size:1.5rem; font-weight:700; color:#fff; letter-spacing:-0.5px; }
+.contact-box p span { color:var(--pop-mid); }
+.contact-box a { color:#555; text-decoration:none; font-size:0.88rem; letter-spacing:0.5px; transition:color 0.3s; }
+.contact-box a:hover { color:#fff; }
+
+footer {
+  text-align:center; padding:28px;
+  font-size:0.75rem; color:#333;
+  border-top:1px solid var(--border);
+}
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<header>
+  <h1 class="logo">Vusani<span>.</span></h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <img src="Vusaniii.jpeg" alt="Vusani" class="hero-photo">
+  <div class="hero-text">
+    <h2>Programmer.<br><span>Artist.</span><br>Creative.</h2>
+    <p>Making things that liberate people.</p>
+    <a href="#work" class="btn">See My Work</a>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <p class="section-label">Who I am</p>
+  <h2>About Me</h2>
+  <div class="about-box">
+    <p>I'm Vusani — a programmer driven by expression, culture, and storytelling. I create work that always has a purpose. To me, programming is an art.</p>
+  </div>
+</section>
+
+<section id="work" class="section">
+  <p class="section-label">What I've made</p>
+  <h2>My Work</h2>
+  <div class="projects-list">
+
+    <div class="project-item">
+      <div class="project-left">
+        <span class="project-num">01</span>
+        <span class="project-name">MzansiCampus</span>
+      </div>
+      <div class="project-right">
+        <span class="project-desc">An African Social Network</span>
+        <span class="project-tag">App creation</span>
+        <span class="project-arrow">→</span>
+      </div>
+    </div>
+
+    <div class="project-item">
+      <div class="project-left">
+        <span class="project-num">02</span>
+        <span class="project-name">YouTube Clone</span>
+      </div>
+      <div class="project-right">
+        <span class="project-desc">It's basically a clone of Youtube i built using HTML and CSS.</span>
+        <span class="project-tag">Web Development</span>
+        <span class="project-arrow">→</span>
+      </div>
+    </div>
+
+    <div class="project-item">
+      <div class="project-left">
+        <span class="project-num">03</span>
+        <span class="project-name">MzansiApply</span>
+      </div>
+      <div class="project-right">
+        <span class="project-desc">An auto-application system for African students to African varsities</span>
+        <span class="project-tag">App creation</span>
+        <span class="project-arrow">→</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills" class="section">
+  <p class="section-label">What I bring</p>
+  <h2>Skills</h2>
+  <div class="skills-grid">
+
+    <span class="skill">Java</span>
+    <span class="skill">C++</span>
+    <span class="skill">HTML</span>
+    <span class="skill">JavaScript</span>
+    <span class="skill">React</span>
+ >
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <p class="section-label">Get in touch</p>
+  <h2>Contact</h2>
+  <div class="contact-box">
+    <p>Let's create something <span>great.</span></p>
+    <a href="mailto:vusani@email.com">vusani619@email.com</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Vusani. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
